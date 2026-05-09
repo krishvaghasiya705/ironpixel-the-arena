@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Gamepad2, Zap, Trophy, Users, Headphones, Wifi, MapPin, Phone, Mail, Instagram, Youtube, ChevronDown, Star } from "lucide-react";
+import { Gamepad2, Zap, Trophy, Users, Headphones, Wifi, MapPin, Phone, Mail, ChevronDown, Star } from "lucide-react";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 import { MagneticButton } from "@/components/MagneticButton";
@@ -585,9 +585,14 @@ function Footer() {
         <div>
           <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">Follow</div>
           <div className="flex gap-3">
-            {[Instagram, Youtube].map((Icon, i) => (
-              <a key={i} href="#" className="w-11 h-11 rounded-full glass flex items-center justify-center hover:neon-border-orange transition-shadow">
-                <Icon size={18} />
+            {["Instagram", "YouTube", "Discord"].map((label) => (
+              <a
+                key={label}
+                href="#"
+                aria-label={label}
+                className="w-11 h-11 rounded-full glass flex items-center justify-center text-xs font-display tracking-widest hover:neon-border-orange transition-shadow"
+              >
+                {label.charAt(0)}
               </a>
             ))}
           </div>
